@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Coleção usada só pelo app Agenda de Campo (prefixo agenda_ evita
+    // colidir com as coleções do crm-marins-26 e do Logistica-Marins)
+    match /agenda_campo/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
